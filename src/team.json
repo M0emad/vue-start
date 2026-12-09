@@ -1,0 +1,31 @@
+{
+  "name": "Smiley",
+  "spots": 7,
+  "members": [
+    {
+      "name": "Mohammed",
+      "email": "Mohammed@Alemad.com",
+      "status": "Active"
+    },
+    {
+      "name": "Ali",
+      "email": "Ali@Ali.com",
+      "status": "Active"
+    },
+    {
+      "name": "Samera",
+      "email": "Samera@Samera.com",
+      "status": "Active"
+    },
+    {
+      "name": "Khaled",
+      "email": "Khaled@Khaled.com",
+      "status": "Active"
+    },
+    {
+      "name": "Salwa",
+      "email": "Salwa@Salwa.com",
+      "status": "Active"
+    }
+  ]
+}

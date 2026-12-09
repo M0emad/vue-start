@@ -1,9 +1,9 @@
 <script setup>
-import { onUpdated } from 'vue'
-
 defineProps({
-  modelVue: String,
+  modelValue: String,
 })
+
+let emit = defineEmits(['update:modelValue'])
 
 function onTabPress(e) {
   let textarea = e.target
@@ -18,12 +18,16 @@ function onTabPress(e) {
   // put caret at right position again
   textarea.selectionStart = textarea.selectionEnd = start + 1
 }
-
-function update(e) {}
+// or we can call this function
+// function update(e) {
+//   emit('update:modelValue', e.target.value)
+// }
 </script>
 
 <template>
-  <main>
-    <textarea @keydown.tab.prevent="onTabPress" @keyup="update" v-text="modelVue"> </textarea>
-  </main>
+  <textarea
+    @keydown.tab.prevent="onTabPress"
+    @keyup="emit('update:modelValue', $event.target.value)"
+    v-text="modelValue"
+  ></textarea>
 </template>
