@@ -1,9 +1,7 @@
 <script setup>
 import TeamMember from './TeamMember.vue'
-
-defineProps({
-  team: Object,
-})
+import { useTeamStore } from '@/stores/TeamStore.js'
+let team = useTeamStore()
 </script>
 
 <template>
@@ -16,6 +14,7 @@ defineProps({
     <tbody>
       <TeamMember
         v-for="member in team.members"
+        :key="member.email"
         :name="member.name"
         :email="member.email"
         :status="member.status"

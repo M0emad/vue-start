@@ -9,16 +9,10 @@ export let useTeamStore = defineStore('team', {
     }
   },
   actions: {
-    fill() {
-      import('@/team.json').then((r) => {
-        let data = r.default
-
-        this.$patch({
-          name: data.name,
-          spots: data.spots,
-          members: data.members,
-        })
-      })
+    async fill() {
+      let r = await import('@/team.json')
+      console.log(r.default)
+      this.$state = r.default
     },
   },
 })

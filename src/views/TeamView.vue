@@ -5,12 +5,13 @@ import TeamMembersList from '@/components/Teams/TeamMembersList.vue'
 import TeamFooter from '@/components/Teams/TeamFooter.vue'
 import { useTeamStore } from '@/stores/TeamStore.js'
 let team = useTeamStore()
+team.fill()
 </script>
 
 <template>
-  <TeamHeader :team="team"> </TeamHeader>
+  <TeamHeader> </TeamHeader>
   <div>
-    <TeamMembersList :team="team"></TeamMembersList>
+    <TeamMembersList></TeamMembersList>
   </div>
-  <TeamFooter :team="team"></TeamFooter>
+  <TeamFooter></TeamFooter>
 </template>
