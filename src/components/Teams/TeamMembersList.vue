@@ -2,6 +2,10 @@
 import TeamMember from './TeamMember.vue'
 import { useTeamStore } from '@/stores/TeamStore.js'
 let team = useTeamStore()
+
+setTimeout(() => {
+  team.grow(8)
+}, 5000)
 </script>
 
 <template>
@@ -22,5 +26,5 @@ let team = useTeamStore()
     </tbody>
   </table>
 
-  <p v-if="team.spots === team.members.length">There are no remaining team spots</p>
+  <p v-if="!team.spotsRemaining">There are no remaining team spots</p>
 </template>

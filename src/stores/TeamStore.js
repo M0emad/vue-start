@@ -14,5 +14,15 @@ export let useTeamStore = defineStore('team', {
       console.log(r.default)
       this.$state = r.default
     },
+
+    grow(newSpots) {
+      this.spots = newSpots
+    },
+  },
+
+  getters: {
+    spotsRemaining() {
+      return this.spots - this.members.length
+    },
   },
 })
